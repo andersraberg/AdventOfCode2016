@@ -18,8 +18,11 @@ dependencies {
     testImplementation 'junit:junit:4.12'
 }
 
-mainClassName = 'se.anders_raberg.adventofcode2016.DaysMain'
+application {
+    mainClass = 'se.anders_raberg.adventofcode2016.DaysMain'
 
-applicationDistribution.from("$projectDir/inputs") {
-    into "inputs"
+    applicationDistribution.from("$projectDir/inputs") {
+        into "inputs"
+    }
 }
+
