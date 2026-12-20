@@ -3,19 +3,36 @@ plugins {
     id "application"
     id "eclipse"
     id "jacoco"
-    id "org.sonarqube" version "4.4.1.3373"
+    alias(libs.plugins.sonarqube)
+    alias(libs.plugins.dependencyanalysis)
 }
 
 repositories {
     mavenCentral()
+    google()
 }
 
 jacoco {
     applyTo run
 }
 
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = false
+        csv.required = false
+    }
+
+}
+
+version = providers.environmentVariable("BUILD_NUMBER").orElse("1.0-SNAPSHOT")
+
 dependencies {
-    testImplementation 'junit:junit:4.12'
+    implementation libs.guava
+    implementation libs.commonsMath
+    testImplementation libs.junitJupiterApi
+    testRuntimeOnly libs.junitJupiterEngine
+    testRuntimeOnly libs.junitPlatformLauncher
 }
 
 application {
@@ -26,3 +43,12 @@ application {
     }
 }
 
+test {
+	useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
